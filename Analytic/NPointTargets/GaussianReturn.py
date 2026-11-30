@@ -298,7 +298,7 @@ beta_theory = 1 - np.exp(-a)
 
 
 # --- PLOT AREA and AREA FRACTIONS ---
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 6), sharex=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 4), sharex=True)
 
 for y, label in [(A_eff_C, r"$A_{\mathrm{c,eff}}$"),
                  (A_eff_N, r"$A_{\mathrm{i,eff}}$")]:
@@ -312,6 +312,7 @@ for value, style, color, label in [
     ax1.axhline(value, linestyle=style, color=color, alpha=0.7, label=label)
 
 ax1.set(title="Coherent and Incoherent Effective Areas",
+        xlabel="RMS Height [m]",
         ylabel=r"Effective Area [$\mathrm{m}^2$]")
 ax1.grid(); ax1.legend()
 
