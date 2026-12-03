@@ -72,16 +72,25 @@ Pns_norm = []  # Normalized-covariance incoherent power
 Prs = []
 Fracs = []
 
-for sigma in tqdm(sigmas):
+realizations = 30
+
+for i, sigma in enumerate(tqdm(sigmas)):
 
     # --- GENERATE SURFACE ---
 
+    #for j in range(realizations):
     field, psd_theory, cov_theory = rs.gaussian_surface(
         N, M,
         dx, dy,
         sigma=sigma,
         corr_length=corr_length
     )
+
+    # export surface
+    #xs = np.linspace(0, L_phys, N)
+    #ys = np.linspace(0, L_phys, M)
+    #gridX, gridY = np.meshgrid(xs-L_phys/2, ys-L_phys/2)
+    #rs.export_grid_to_facet(gridX, gridY, field, f"../../Simulations/GaussianSimulations/GaussianReturnSurfaces/{i:03d}_{j:03d}.fct")
 
     # flatten covariance to 1D
     rho_theory_pix, cov1d_theory, _ = rs.radial_covariance(cov_theory)
@@ -192,16 +201,40 @@ print(f"Analytic Fresnel Power: {10 * np.log10(np.abs(Prs[0])):.2f} dB")
 
 plt.rcParams["text.usetex"] = True
 
-fig, ax = plt.subplots(1, 2, figsize=(10, 5))
+PUB = True
+
+if PUB:
+    pNxs = 1
+    pNys = 2
+    figsize = (3, 6)
+    sharex = True
+
+else:
+    pNxs = 2
+    pNys = 1
+    figsize = (10, 5)
+    sharex = False
+
+fig, ax = plt.subplots(pNys, pNxs, figsize=figsize, sharex=sharex)
 plt.rcParams['lines.linewidth'] = 1.0
 
 Pcs_dB = 10 * np.log10(Pcs)
 Pns_dB = 10 * np.log10(Pns)
 Prs_dB = 10 * np.log10(Prs)
 
-ax[0].plot(sigmas, Pcs_dB, label=r"$P_c$")
-ax[0].plot(sigmas, Pns_dB, label=r"$P_n$")
-ax[0].plot(sigmas, Prs_dB, label=r"$P_t$")
+ax[0].plot(sigmas, Pcs_dB, label=r"$P_c$", color="red")
+ax[0].plot(sigmas, Pns_dB, label=r"$P_n$", color="blue")
+ax[0].plot(sigmas, Prs_dB, label=r"$P_t$", color="black")
+
+# load in numerical simulation data
+C_sim = np.load("../../Simulations/GaussianSimulations/C25km.npy")
+I_sim = np.load("../../Simulations/GaussianSimulations/I25km.npy")
+
+I_frac_sim = I_sim / (C_sim + I_sim)
+
+ax[0].plot(sigmas, 10 * np.log10(C_sim), "--", label=r"$P_c$ (sim)", color="red")
+ax[0].plot(sigmas, 10 * np.log10(I_sim), "--", label=r"$P_n$ (sim)", color="blue")
+ax[0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_t$ (sim)", color="black")
 
 ax[0].set_ylabel("Power [dB]")
 ax[0].set_ylim(np.min(Prs_dB), np.max(Prs_dB))
@@ -209,13 +242,20 @@ ax[0].set_ylim(np.min(Prs_dB), np.max(Prs_dB))
 ax[1].plot(sigmas, Fracs, label=r"$P_n / P_t$", color="blue")
 ax[1].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_t$", color="red")
 
+ax[1].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_t$ (sim)", color="blue")
+ax[1].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_t$ (sim)", color="red")
+
 ax[1].set_ylabel("Power Fraction")
 
-for a in ax:
-    a.set_xlabel(r"RMS Height [m]")
+for a in ax:   
     a.grid()
-    a.legend()
-
+    a.legend(fontsize=8)
+    if PUB and a == ax[1]:
+        a.set_xlabel(r"RMS Height [m]")
+    if PUB == False:
+        a.set_xlabel(r"RMS Height [m]")
+    
+plt.tight_layout()
 plt.savefig("GaussianPowerFraction.pdf")
 plt.show()
 
@@ -232,9 +272,13 @@ def Aeff_C(rcs, lam):
     return (lam * np.sqrt(rcs)) / np.sqrt(4 * np.pi)
 
 
-# Convert simulated received powers to RCS
+# Convert analytic sim received powers to RCS
 RCS_C = RCS(Pt, np.array(Pcs), G_t, lam, h)
 RCS_N = RCS(Pt, np.array(Pns), G_t, lam, h)
+
+# Convert numerical sim received powers to RCS
+RCS_C_sim = RCS(Pt, C_sim, G_t, lam, h)
+RCS_N_sim = RCS(Pt, I_sim, G_t, lam, h)
 
 # --- REFERENCE AREAS ---
 
@@ -246,6 +290,7 @@ A_F_geom = np.pi * fr**2
 
 # Smooth-surface coherent reference area
 A_F_c0 = Aeff_C(RCS_C[0], lam)
+A_F_c0_sim = Aeff_C(RCS_C_sim[0], lam)
 
 # Incoherent intensity-weighted reference area
 # Two-way Friis amplitude weighting: W ~ 1/R^2
@@ -264,6 +309,7 @@ a = q0**2 * sigmas**2
 
 # Coherent effective area
 A_eff_C = A_F_c0 * np.exp(-a / 2)
+A_eff_C_sim = Aeff_C(RCS_C_sim, lam)
 
 # Incoherent effective area from normalized covariance power
 Pns = np.asarray(Pns)
@@ -276,6 +322,13 @@ A_eff_N = np.divide(
     where=Pns_norm > 0
 )
 
+A_eff_N_sim = np.divide(
+    A_F_i0 * I_sim,
+    Pns_norm,
+    out=np.zeros_like(I_sim, dtype=float),
+    where=Pns_norm > 0
+)
+
 # --- NORMALIZED EFFECTIVE AREAS ---
 
 # Coherent amplitude-equivalent area fraction
@@ -284,6 +337,9 @@ f_c = A_eff_C / A_F_c0
 # Incoherent variance-equivalent area fraction
 f_i = A_eff_N / A_F_i0
 
+# numerically simulated effective areas
+f_c_sim = A_eff_C_sim / A_F_c0_sim
+f_i_sim = A_eff_N_sim / A_F_i0
 
 # --- BETA PARAMETERS ---
 
@@ -300,9 +356,15 @@ beta_theory = 1 - np.exp(-a)
 # --- PLOT AREA and AREA FRACTIONS ---
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 4), sharex=True)
 
+# plot analytic sim
 for y, label in [(A_eff_C, r"$A_{\mathrm{c,eff}}$"),
                  (A_eff_N, r"$A_{\mathrm{i,eff}}$")]:
     ax1.plot(sigmas, y, label=label)
+
+# plot numerical sim
+for y, label in [(A_eff_C_sim, r"$A_{\mathrm{c,eff}}$ (sim)"),
+                 (A_eff_N_sim, r"$A_{\mathrm{i,eff}}$ (sim)")]:
+    ax1.plot(sigmas, y, "--", label=label)
 
 for value, style, color, label in [
     (A_F_c0, "--", "C0", r"$A_{F,c,0}$"),
@@ -318,6 +380,8 @@ ax1.grid(); ax1.legend()
 
 ax2.plot(sigmas, f_c, label=r"Coherent amplitude fraction: $f_c$")
 ax2.plot(sigmas, f_i, label=r"Incoherent variance fraction: $f_i$")
+ax2.plot(sigmas, f_c_sim, "--", label=r"$f_c$ (sim)")
+ax2.plot(sigmas, f_i_sim, "--", label=r"$f_i$ (sim)")
 ax2.set(title="Normalized Effective Areas", xlabel="RMS Height [m]",
         ylabel="Normalized Effective Area", ylim=(0, 1.05))
 ax2.grid(); ax2.legend()

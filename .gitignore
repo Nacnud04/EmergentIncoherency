@@ -10,3 +10,4 @@ radarSim
 *__pycache__*
 Simulations/Surfaces/*
 Simulations/radarSim
+Utilities/EuropaRaypaths
