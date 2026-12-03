@@ -20,9 +20,9 @@ sig_l = 0.025
 lam = 4.996
 surf_width  = 8200        # simulation width [m]
 facet_sizes = [20, 10, 5, 2]
-RMSh_vals   = [0, 0.1152, 0.2305, 0.3457, 0.4610]
-sigl_vals   = [0, 0.025, 0.05, 0.075, 0.1]
-Hurst_exps  = [0.05, 0.1, 0.2]
+RMSh_vals   = [0.1152, 0.2305, 0.3457, 0.4610]
+sigl_vals   = [0.025, 0.05, 0.075, 0.1]
+Hurst_exps  = [0.05, 0.1, 0.2, 0.4, 0.8]
 
 for fs in facet_sizes:
     for Hurst in Hurst_exps:

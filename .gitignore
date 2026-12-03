@@ -1,3 +1,12 @@
 Simulations/Radargrams
 *.fct
 radarSim
+*.npy
+*.txt
+*.fct
+*.json
+*.pkl
+*.png
+*__pycache__*
+Simulations/Surfaces/*
+Simulations/radarSim

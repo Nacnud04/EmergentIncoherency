@@ -10,17 +10,17 @@ elif [[ $# -gt 0 ]]; then
     exit 2
 fi
 
-H_values=(0.05 0.1 0.2)
+H_values=(0.05 0.1 0.2 0.4 0.8)
 
 # Matching entries at each index describe one facet configuration.
 N_values=(3000 1640 820 410)
 L_values=(6000 8200 8200 8200)
 facet_tags=(020 050 100 200)
 
-RMSHeight_values=(0.0000 0.1152 0.2305 0.3457 0.4610)
-Baseline_values=(10000 1 1 1 1)
-height_tags=(000000 001152 002305 003457 004610)
-hurst_tags=(05 10 20)
+RMSHeight_values=(0.1152 0.2305 0.3457 0.4610)
+Baseline_values=(1 1 1 1)
+height_tags=(001152 002305 003457 004610)
+hurst_tags=(05 10 20 40 80)
 
 for k in "${!H_values[@]}"; do
     for i in "${!N_values[@]}"; do

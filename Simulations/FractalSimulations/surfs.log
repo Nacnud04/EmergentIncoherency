@@ -1,0 +1,30 @@
+This is METAFONT, Version 2.71828182 (preloaded base=mf 2026.7.10)  30 NOV 2026 15:43
+**Plots/ FractalSimulations/.
+(surfs.sh
+! Interruption.
+<to be read again> 
+                   #
+l.1 #
+      make some smoother surfaces
+? 
+>> #make.some.smoother.surfaces#!
+>> usr
+! Not implemented: (unknown numeric)/(unknown numeric).
+<to be read again> 
+                   /
+l.2 #!/usr/
+           bin/env bash
+? 
+>> usr
+>> bin
+! Not implemented: (unknown numeric)/(unknown numeric).
+<to be read again> 
+                   /
+l.2 #!/usr/bin/
+               env bash
+? 
+! Interruption.
+l.2 #!/usr/bin/
+               env bash
+? end
+

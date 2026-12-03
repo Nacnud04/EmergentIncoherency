@@ -6,7 +6,7 @@ set -euo pipefail
 overwrite=true
 
 Frs=(F020 F050 F100 F200)
-Hrs=(H10)
+Hrs=(H40)
 rghs=(H001152 H002305 H003457 H004610)
 models=("specular" "coherent_specular" "simple_backscatter")
 instances=({00..31})
