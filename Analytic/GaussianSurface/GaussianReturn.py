@@ -208,7 +208,7 @@ PUB = True
 if PUB:
     pNxs = 1
     pNys = 2
-    figsize = (3, 6)
+    figsize = (3, 5)
     sharex = True
     # use times new roman
     plt.rcParams.update({"font.family": "serif", "font.serif": "Times New Roman"})
@@ -235,20 +235,20 @@ fig, ax = plt.subplots(pNys, pNxs, figsize=figsize, sharex=sharex)
 
 ax[0].plot(sigmas, Pcs_dB, label=r"$P_c$", color="red")
 ax[0].plot(sigmas, Pns_dB, label=r"$P_n$", color="blue")
-ax[0].plot(sigmas, Prs_dB, label=r"$P_t$", color="black")
+ax[0].plot(sigmas, Prs_dB, label=r"$P_N$", color="black")
 
 ax[0].plot(sigmas, 10 * np.log10(C_sim), "--", label=r"$P_c$ (sim)", color="red")
 ax[0].plot(sigmas, 10 * np.log10(I_sim), "--", label=r"$P_n$ (sim)", color="blue")
-ax[0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_t$ (sim)", color="black")
+ax[0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_N$ (sim)", color="black")
 
 ax[0].set_ylabel("Power [dB]")
 ax[0].set_ylim(np.min(Prs_dB), np.max(Prs_dB))
 
-ax[1].plot(sigmas, Fracs, label=r"$P_n / P_t$", color="blue")
-ax[1].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_t$", color="red")
+ax[1].plot(sigmas, Fracs, label=r"$P_n / P_N$", color="blue")
+ax[1].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_N$", color="red")
 
-ax[1].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_t$ (sim)", color="blue")
-ax[1].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_t$ (sim)", color="red")
+ax[1].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_N$ (sim)", color="blue")
+ax[1].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_N$ (sim)", color="red")
 
 ax[1].set_ylabel("Power Fraction")
 
@@ -419,26 +419,26 @@ plt.close()
 
 # --- JOINT PLOT ---
 
-fig, ax = plt.subplots(2, 2, figsize=(5, 7), sharex=True)
+fig, ax = plt.subplots(2, 2, figsize=(5, 6), sharex=True)
 
 # power plot
 
 ax[0, 0].plot(sigmas, Pcs_dB, label=r"$P_c$", color="red")
 ax[0, 0].plot(sigmas, Pns_dB, label=r"$P_n$", color="blue")
-ax[0, 0].plot(sigmas, Prs_dB, label=r"$P_t$", color="black")
+ax[0, 0].plot(sigmas, Prs_dB, label=r"$P_N$", color="black")
 
 ax[0, 0].plot(sigmas, 10 * np.log10(C_sim), "--", label=r"$P_c$ (sim)", color="red")
 ax[0, 0].plot(sigmas, 10 * np.log10(I_sim), "--", label=r"$P_n$ (sim)", color="blue")
-ax[0, 0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_t$ (sim)", color="black")
+ax[0, 0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_N$ (sim)", color="black")
 
 ax[0, 0].set_ylabel("Power [dB]")
 ax[0, 0].set_ylim(np.min(Prs_dB), np.max(Prs_dB))
 
-ax[1, 0].plot(sigmas, Fracs, label=r"$P_n / P_t$", color="blue")
-ax[1, 0].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_t$", color="red")
+ax[1, 0].plot(sigmas, Fracs, label=r"$P_n / P_N$", color="blue")
+ax[1, 0].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_N$", color="red")
 
-ax[1, 0].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_t$ (sim)", color="blue")
-ax[1, 0].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_t$ (sim)", color="red")
+ax[1, 0].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_N$ (sim)", color="blue")
+ax[1, 0].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_N$ (sim)", color="red")
 
 ax[1, 0].set_ylabel("Power Fraction")
 
@@ -479,7 +479,7 @@ for a, ltr in zip(ax.flatten(), ["(a)", "(c)", "(b)", "(d)"]):
         a.legend()
 
 for i in range(2):
-    ax[1, i].set_xlabel("RMS Height [m]")
+    ax[1, i].set_xlabel(r"$\sigma_h$ [m]")
 
 plt.tight_layout()
 plt.savefig("IGARSSFig1.pdf")
@@ -489,16 +489,14 @@ plt.show()
 
 # --- PLOT BETA PARAMETER ---
 if PUB:
-    fig, ax = plt.subplots(figsize=(3, 3))
+    fig, ax = plt.subplots(figsize=(5, 3))
 else:
     fig, ax = plt.subplots(figsize=(9, 4))
-#ax.plot(sigmas, beta_c, label=r"$\beta_c$ (coherent power loss)")
-#ax.plot(sigmas, beta_i, "--", label=r"$\beta_i$ (incoherent covariance)")
 ax.plot(sigmas, beta_c_sim, label=r"$\beta_c$ (sim)", color="red")
 ax.plot(sigmas, beta_i_sim, label=r"$\beta_i$ (sim)", color="blue")
 ax.plot(sigmas, beta_theory, ":", color="black", linewidth=2,
         label=r"$\beta=1-e^{-q^2\sigma_h^2}$")
-ax.set(xlabel="RMS Height [m]", ylabel=r"$\beta$", ylim=(0, 1.05))
+ax.set(xlabel=r"$\sigma_h$ [m]", ylabel=r"$\beta$", ylim=(0, 1.05))
 ax.grid(); ax.legend()
 plt.xlim(sigmas[0], sigmas[-1])
 
