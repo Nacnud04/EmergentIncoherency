@@ -235,20 +235,20 @@ fig, ax = plt.subplots(pNys, pNxs, figsize=figsize, sharex=sharex)
 
 ax[0].plot(sigmas, Pcs_dB, label=r"$P_c$", color="red")
 ax[0].plot(sigmas, Pns_dB, label=r"$P_n$", color="blue")
-ax[0].plot(sigmas, Prs_dB, label=r"$P_N$", color="black")
+ax[0].plot(sigmas, Prs_dB, label=r"$P_T$", color="black")
 
 ax[0].plot(sigmas, 10 * np.log10(C_sim), "--", label=r"$P_c$ (sim)", color="red")
 ax[0].plot(sigmas, 10 * np.log10(I_sim), "--", label=r"$P_n$ (sim)", color="blue")
-ax[0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_N$ (sim)", color="black")
+ax[0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_T$ (sim)", color="black")
 
 ax[0].set_ylabel("Power [dB]")
 ax[0].set_ylim(np.min(Prs_dB), np.max(Prs_dB))
 
-ax[1].plot(sigmas, Fracs, label=r"$P_n / P_N$", color="blue")
-ax[1].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_N$", color="red")
+ax[1].plot(sigmas, Fracs, label=r"$P_n / P_T$", color="blue")
+ax[1].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_T$", color="red")
 
-ax[1].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_N$ (sim)", color="blue")
-ax[1].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_N$ (sim)", color="red")
+ax[1].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_T$ (sim)", color="blue")
+ax[1].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_T$ (sim)", color="red")
 
 ax[1].set_ylabel("Power Fraction")
 
@@ -425,20 +425,20 @@ fig, ax = plt.subplots(2, 2, figsize=(5, 6), sharex=True)
 
 ax[0, 0].plot(sigmas, Pcs_dB, label=r"$P_c$", color="red")
 ax[0, 0].plot(sigmas, Pns_dB, label=r"$P_n$", color="blue")
-ax[0, 0].plot(sigmas, Prs_dB, label=r"$P_N$", color="black")
+ax[0, 0].plot(sigmas, Prs_dB, label=r"$P_T$", color="black")
 
 ax[0, 0].plot(sigmas, 10 * np.log10(C_sim), "--", label=r"$P_c$ (sim)", color="red")
 ax[0, 0].plot(sigmas, 10 * np.log10(I_sim), "--", label=r"$P_n$ (sim)", color="blue")
-ax[0, 0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_N$ (sim)", color="black")
+ax[0, 0].plot(sigmas, 10 * np.log10(C_sim + I_sim), "--", label=r"$P_T$ (sim)", color="black")
 
 ax[0, 0].set_ylabel("Power [dB]")
 ax[0, 0].set_ylim(np.min(Prs_dB), np.max(Prs_dB))
 
-ax[1, 0].plot(sigmas, Fracs, label=r"$P_n / P_N$", color="blue")
-ax[1, 0].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_N$", color="red")
+ax[1, 0].plot(sigmas, Fracs, label=r"$P_n / P_T$", color="blue")
+ax[1, 0].plot(sigmas, 1 - np.array(Fracs), label=r"$P_c / P_T$", color="red")
 
-ax[1, 0].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_N$ (sim)", color="blue")
-ax[1, 0].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_N$ (sim)", color="red")
+ax[1, 0].plot(sigmas, I_frac_sim, "--", label=r"$P_n / P_T$ (sim)", color="blue")
+ax[1, 0].plot(sigmas, 1 - I_frac_sim, "--", label=r"$P_c / P_T$ (sim)", color="red")
 
 ax[1, 0].set_ylabel("Power Fraction")
 
